@@ -17,8 +17,7 @@ backend/obj/
 
 # Local IDE and editor files
 .idea/
-.vscode/*
-!.vscode/extensions.json
+.vscode
 .vs/
 *.user
 *.suo
@@ -30,3 +29,5 @@ backend/obj/
 
 # macOS
 .DS_Store
+
+appsettings.*.json

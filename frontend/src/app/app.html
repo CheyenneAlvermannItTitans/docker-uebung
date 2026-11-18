@@ -1,0 +1,104 @@
+<!-- 🐱 Fliegende Katzen-Armee 🐱 -->
+<div class="flug-ebene" aria-hidden="true">
+  @for (k of flugKatzen; track $index) {
+    <span class="flug-katze" [class.rueckwaerts]="k.rueckwaerts"
+          [style.top.%]="k.top" [style.font-size.rem]="k.groesse"
+          [style.animation-duration.s]="k.dauer" [style.animation-delay.s]="k.verzoegerung">{{ k.zeichen }}</span>
+  }
+</div>
+
+<!-- ✨ Glitzerspur ✨ -->
+@for (g of glitzer(); track g.id) {
+  <span class="glitzer" [style.left.px]="g.x" [style.top.px]="g.y" aria-hidden="true">{{ g.zeichen }}</span>
+}
+@for (h of herzen(); track h.id) {
+  <span class="herz" aria-hidden="true" [style.left.px]="h.x" [style.top.px]="h.y"
+        [style.--dx.px]="h.dx" [style.--dy.px]="h.dy">{{ h.zeichen }}</span>
+}
+
+<div class="laufschrift" aria-hidden="true">
+  <span>
+    💖✨ WILLKOMMEN IM KATZENPARADIES ✨💖 &nbsp;&nbsp; 🐾 Hier wird JEDE Katze geliebt 🐾 &nbsp;&nbsp;
+    🌈 Jetzt NEU: Streicheln per Mausklick!!! 🌈 &nbsp;&nbsp; 😻 Miau Miau Miau 😻 &nbsp;&nbsp;
+    🎀 Powered by Docker 🐳 und ganz viel Liebe 🎀
+  </span>
+</div>
+
+<main>
+  <header>
+    <h1 class="titel">
+      @for (b of 'Katzenparadies'.split(''); track $index) {
+        <span [style.animation-delay.ms]="$index * 90">{{ b }}</span>
+      }
+    </h1>
+    <p class="untertitel">~*~ Die allerallerschönste Katzenverwaltung der Welt ~*~</p>
+    <span class="sticker neu">NEU!!!</span>
+    <span class="sticker gratis">100% KITSCH</span>
+  </header>
+
+  @if (fehler(); as text) {
+    <section class="fehler">
+      <div class="weinende-katze">😿</div>
+      <h2>{{ text }}</h2>
+      <p>Läuft das Backend? Und wenn ja: Schau mal in die <b>Entwicklerkonsole</b> deines Browsers
+        (<kbd>⌥</kbd> + <kbd>⌘</kbd> + <kbd>I</kbd> → Tab „Konsole“) – vielleicht verrät sie dir, was los ist. 🔍</p>
+      <button class="knopf" (click)="laden()">🔄 Nochmal versuchen</button>
+    </section>
+  }
+
+  <section class="formular-karte">
+    <h2>{{ bearbeiteId() === null ? '🌸 Neue Katze adoptieren 🌸' : '✏️ Katze verschönern ✏️' }}</h2>
+    <form (ngSubmit)="speichern($event)" #f="ngForm">
+      <label>Name 💕 <input name="name" [(ngModel)]="eingabe.name" required placeholder="z. B. Mausi von Schnurrhausen"></label>
+      <label>Rasse 🐈 <input name="rasse" [(ngModel)]="eingabe.rasse" placeholder="Europäisch Kurzhaar"></label>
+      <label>Fellfarbe 🎨 <input name="fellfarbe" [(ngModel)]="eingabe.fellfarbe" placeholder="getigert"></label>
+      <label>Geburtstag 🎂 <input name="geburtsdatum" type="date" [(ngModel)]="eingabe.geburtsdatum"></label>
+      <label>Lieblingsleckerli 🍣 <input name="lieblingsleckerli" [(ngModel)]="eingabe.lieblingsleckerli" placeholder="Thunfisch"></label>
+      <label>Kuschelfaktor: {{ eingabe.kuschelfaktor }} / 10 {{ herzchen(eingabe.kuschelfaktor) }}
+        <input name="kuschelfaktor" type="range" min="1" max="10" [(ngModel)]="eingabe.kuschelfaktor">
+      </label>
+      <div class="knopfreihe">
+        <button class="knopf" type="submit" [disabled]="!f.valid">💾 {{ bearbeiteId() === null ? 'Adoptieren!' : 'Speichern!' }}</button>
+        @if (bearbeiteId() !== null) {
+          <button class="knopf grau" type="button" (click)="abbrechen()">Abbrechen</button>
+        }
+      </div>
+    </form>
+  </section>
+
+  @if (laedt()) {
+    <p class="laden">🐾 Die Katzen werden gerufen ... 🐾</p>
+  } @else {
+    <section class="katzen-raster">
+      @for (katze of katzen(); track katze.id) {
+        <article class="katzen-karte">
+          <div class="avatar">{{ katze.kuschelfaktor >= 7 ? '😻' : katze.kuschelfaktor >= 4 ? '😺' : '😼' }}</div>
+          <h3>{{ katze.name }}</h3>
+          <dl>
+            <dt>Rasse</dt><dd>{{ katze.rasse }}</dd>
+            <dt>Fell</dt><dd>{{ katze.fellfarbe }}</dd>
+            <dt>Alter</dt><dd>{{ alter(katze) }}</dd>
+            <dt>Leckerli</dt><dd>{{ katze.lieblingsleckerli }}</dd>
+            <dt>Kuscheln</dt><dd class="herzchen">{{ herzchen(katze.kuschelfaktor) }}</dd>
+          </dl>
+          <p class="zaehler">💗 {{ katze.streicheleinheiten }} Streicheleinheiten 💗</p>
+          <div class="knopfreihe">
+            <button class="knopf gross" (click)="streicheln(katze, $event)">Streicheln 💖</button>
+            <button class="knopf klein" (click)="bearbeiten(katze)" title="Bearbeiten">✏️</button>
+            <button class="knopf klein" (click)="loeschen(katze)" title="Löschen">🗑️</button>
+          </div>
+        </article>
+      } @empty {
+        @if (!fehler()) {
+          <p class="laden">Keine Katzen?! 🙀 Das ist ja furchtbar! Adoptiere sofort eine!</p>
+        }
+      }
+    </section>
+  }
+
+  <footer>
+    <p>🐳 Backend-Umgebung: <b>{{ info()?.umgebung ?? '???' }}</b> · Rechner: <b>{{ info()?.rechner ?? '???' }}</b></p>
+    <p class="besucher">Du bist Besucher Nr. <span>000001337</span> 🏆</p>
+    <p>Made with 💖 and 🐈 · Best viewed with 🕶️</p>
+  </footer>
+</main>

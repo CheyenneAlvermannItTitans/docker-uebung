@@ -1,0 +1,131 @@
+:host { display: block; }
+
+/* 🐱 Fliegende Katzen */
+.flug-ebene { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+.flug-katze {
+  position: absolute; left: -10vw;
+  animation-name: fliegen; animation-timing-function: linear; animation-iteration-count: infinite;
+  filter: drop-shadow(0 0 8px #fff);
+}
+.flug-katze.rueckwaerts { animation-name: fliegen-zurueck; }
+@keyframes fliegen {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  25%  { transform: translate(30vw, -12vh) rotate(180deg) scale(1.4); }
+  50%  { transform: translate(60vw, 10vh) rotate(360deg); }
+  75%  { transform: translate(85vw, -8vh) rotate(540deg) scale(0.7); }
+  100% { transform: translate(120vw, 0) rotate(720deg); }
+}
+@keyframes fliegen-zurueck {
+  0%   { transform: translate(120vw, 0) rotate(0deg) scaleX(-1); }
+  50%  { transform: translate(60vw, -15vh) rotate(-360deg) scale(1.6); }
+  100% { transform: translate(0, 0) rotate(-720deg); }
+}
+
+/* ✨ Glitzer & Herzen */
+.glitzer {
+  position: fixed; pointer-events: none; z-index: 1000; font-size: 1.2rem;
+  animation: glitzer-weg 1s ease-out forwards;
+}
+@keyframes glitzer-weg {
+  from { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0); }
+  to   { opacity: 0; transform: translate(-50%, 40px) scale(0.2) rotate(180deg); }
+}
+.herz {
+  position: fixed; pointer-events: none; z-index: 1001; font-size: 1.8rem;
+  animation: herz-explosion 1.3s cubic-bezier(.2,.7,.4,1) forwards;
+}
+@keyframes herz-explosion {
+  from { opacity: 1; transform: translate(-50%, -50%) scale(.3); }
+  to   { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy) + 200px)) scale(1.6) rotate(360deg); }
+}
+
+/* 📜 Laufschrift */
+.laufschrift {
+  position: relative; z-index: 2; overflow: hidden; white-space: nowrap;
+  background: repeating-linear-gradient(45deg, #ff1493, #ff1493 20px, #ff69b4 20px, #ff69b4 40px);
+  color: #fff; font-weight: bold; padding: .4rem 0; border-bottom: 4px dotted #fff;
+  text-shadow: 2px 2px 0 #c71585;
+}
+.laufschrift span { display: inline-block; padding-left: 100%; animation: laufen 18s linear infinite; }
+@keyframes laufen { to { transform: translateX(-100%); } }
+
+main { position: relative; z-index: 1; max-width: 1150px; margin: 0 auto; padding: 1rem 1rem 3rem; }
+
+/* 🌈 Titel */
+header { text-align: center; position: relative; padding: 1.5rem 0 .5rem; }
+.titel { font-size: clamp(2.6rem, 8vw, 5.5rem); margin: 0; animation: schaukeln 3s ease-in-out infinite; }
+.titel span {
+  display: inline-block; animation: huepfen 1s ease-in-out infinite, regenbogen 2s linear infinite;
+  text-shadow: 3px 3px 0 #fff, 6px 6px 0 #ff69b4;
+}
+@keyframes huepfen { 0%,100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-20px) rotate(8deg); } }
+@keyframes regenbogen { 0% { color: #ff0080; } 20% { color: #ff8c00; } 40% { color: #ffd700; } 60% { color: #00c957; } 80% { color: #1e90ff; } 100% { color: #ff0080; } }
+@keyframes schaukeln { 0%,100% { transform: rotate(-3deg) scale(1); } 50% { transform: rotate(3deg) scale(1.05); } }
+.untertitel { font-size: 1.3rem; color: #c71585; font-style: italic; animation: pulsieren 1.5s ease-in-out infinite; }
+@keyframes pulsieren { 50% { transform: scale(1.08); opacity: .7; } }
+
+.sticker {
+  position: absolute; font-weight: 900; padding: .6rem .9rem; border-radius: 50%;
+  border: 3px dashed #fff; box-shadow: 0 0 20px #ff0; animation: blinken .6s steps(2) infinite, drehen 4s linear infinite;
+}
+.sticker.neu { top: 10px; right: 0; background: #ff0; color: #f00; }
+.sticker.gratis { top: 30px; left: 0; background: #0ff; color: #f0f; animation-direction: reverse; }
+@keyframes blinken { 50% { opacity: .2; } }
+@keyframes drehen { to { rotate: 360deg; } }
+
+/* 🧁 Karten */
+.formular-karte, .katzen-karte, .fehler {
+  background: rgba(255, 255, 255, .82); border: 5px solid #ff69b4; border-radius: 30px;
+  box-shadow: 0 0 0 6px #fff, 0 0 30px 10px rgba(255, 20, 147, .5), inset 0 0 30px rgba(255, 182, 193, .8);
+}
+.formular-karte { padding: 1.2rem 1.5rem; margin: 1.5rem auto; max-width: 700px; animation: wackeln 6s ease-in-out infinite; }
+@keyframes wackeln { 0%,100% { transform: rotate(-.6deg); } 50% { transform: rotate(.6deg); } }
+.formular-karte h2, .fehler h2 { text-align: center; color: #ff1493; margin-top: 0; }
+form { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .8rem 1.2rem; }
+label { display: flex; flex-direction: column; gap: .3rem; color: #8b008b; font-weight: bold; }
+input {
+  font: inherit; padding: .5rem .8rem; border: 3px solid #ffb6c1; border-radius: 20px; background: #fff0f6;
+  transition: transform .2s;
+}
+input:focus { outline: none; border-color: #ff1493; transform: scale(1.04) rotate(-1deg); box-shadow: 0 0 15px #ff69b4; }
+input[type=range] { accent-color: #ff1493; padding: 0; }
+
+.knopfreihe { display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; grid-column: 1 / -1; }
+.knopf {
+  font: inherit; font-weight: bold; color: #fff; cursor: pointer; padding: .6rem 1.2rem;
+  border: 3px solid #fff; border-radius: 999px;
+  background: linear-gradient(90deg, #ff1493, #ff69b4, #da70d6, #ff1493); background-size: 300% 100%;
+  animation: glanz 3s linear infinite; box-shadow: 0 6px 0 #c71585, 0 0 15px #ff69b4;
+  transition: transform .15s;
+}
+.knopf:hover { transform: scale(1.15) rotate(-3deg); }
+.knopf:active { transform: scale(.9) rotate(5deg); box-shadow: 0 2px 0 #c71585; }
+.knopf:disabled { filter: grayscale(.8); cursor: not-allowed; }
+.knopf.gross { font-size: 1.15rem; }
+.knopf.klein { padding: .5rem .7rem; }
+.knopf.grau { background: linear-gradient(90deg, #aaa, #ccc); animation: none; box-shadow: 0 6px 0 #777; }
+@keyframes glanz { to { background-position: 300% 0; } }
+
+.katzen-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem; }
+.katzen-karte { padding: 1.2rem; text-align: center; transition: transform .3s; }
+.katzen-karte:nth-child(odd)  { transform: rotate(-2deg); }
+.katzen-karte:nth-child(even) { transform: rotate(2deg); }
+.katzen-karte:hover { transform: scale(1.06) rotate(0deg); z-index: 5; }
+.avatar { font-size: 4.5rem; animation: huepfen 1.4s ease-in-out infinite; }
+.katzen-karte h3 { color: #ff1493; font-size: 1.5rem; margin: .3rem 0 .6rem; text-shadow: 2px 2px 0 #ffe4e1; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: .25rem .8rem; text-align: left; margin: 0 0 .8rem; }
+dt { font-weight: bold; color: #8b008b; }
+dd { margin: 0; }
+.herzchen { font-size: .8rem; letter-spacing: -2px; }
+.zaehler { font-weight: bold; color: #c71585; animation: pulsieren 2s ease-in-out infinite; }
+
+.fehler { padding: 1.5rem; margin: 1.5rem auto; max-width: 700px; text-align: center; border-color: #f00; animation: zittern .3s linear infinite; }
+.fehler:hover { animation-play-state: paused; }
+@keyframes zittern { 25% { transform: translate(2px, -1px) rotate(.5deg); } 75% { transform: translate(-2px, 1px) rotate(-.5deg); } }
+.weinende-katze { font-size: 5rem; }
+kbd { background: #fff; border: 2px solid #ff69b4; border-radius: 6px; padding: 0 .4rem; }
+
+.laden { text-align: center; font-size: 1.5rem; color: #fff; text-shadow: 2px 2px 0 #ff1493; animation: pulsieren 1s infinite; }
+
+footer { margin-top: 3rem; text-align: center; color: #fff; text-shadow: 1px 1px 0 #c71585, 2px 2px 0 #ff1493; font-weight: bold; }
+.besucher span { font-family: 'Courier New', monospace; background: #000; color: #0f0; padding: .1rem .4rem; letter-spacing: 3px; }

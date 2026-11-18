@@ -1,0 +1,7 @@
+@host = http://localhost:5080
+
+GET {{host}}/api/katzen
+
+###
+
+POST {{host}}/api/katzen/1/streicheln
