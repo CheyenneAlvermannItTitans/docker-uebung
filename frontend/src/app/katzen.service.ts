@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 
 /** Hier wohnt das Backend. 🏠🐾 */
-export const API_URL = 'http://localhost:5080/api';
+export const API_URL = 'http://localhost:5050/api';
 
 export interface Katze {
   id: number;
